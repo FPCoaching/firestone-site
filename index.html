@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firestone Physique Coaching — Lifestyle &amp; Competitive Coaching</title>
+<meta name="description" content="Coaching that gets you results — training and nutrition built around your life, adjusted every step of the way.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0d0d;
+    --card:#171717;
+    --card-alt:#202020;
+    --border:#2b2b2b;
+    --input-bg:#100e0d;
+    --input-border:#332b27;
+    --text:#f2ece2;
+    --text-muted:#8c8c8c;
+    --red:#e63328;
+    --gold:#ffb35c;
+    --grad-cta:linear-gradient(135deg,#ffb35c,#e63328);
+    --grad-head:linear-gradient(180deg,#f2ece2 0%,#f2ece2 55%,#f4923b 100%);
+    --font-display:'Big Shoulders Display',sans-serif;
+    --font-body:'Newsreader',serif;
+    --font-mono:'IBM Plex Mono',monospace;
+    --font-ui:'Inter',sans-serif;
+    --radius-card:3px;
+    --radius-input:8px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    font-size:18.4px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 32px;}
+  .kicker{
+    font-family:var(--font-mono);
+    font-size:.72rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--red);
+  }
+  .kicker-pill{
+    display:inline-block;
+    font-family:var(--font-mono);
+    font-size:.68rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    border:1px solid #4a3a2a;
+    border-radius:999px;
+    padding:8px 18px;
+  }
+  h1,h2,h3{font-family:var(--font-display); font-weight:700; text-transform:none; line-height:1.05;}
+  h2{font-size:2.6rem; letter-spacing:.01em;}
+  h3{font-size:1.3rem;}
+  p{color:var(--text-muted);}
+  .accent{color:var(--red); font-style:normal;}
+  .divider-bar{height:2px; width:64px; background:var(--red); margin:14px 0 28px;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-family:var(--font-mono); font-size:.78rem; letter-spacing:.12em; text-transform:uppercase;
+    padding:15px 28px; border-radius:var(--radius-card); cursor:pointer; border:none;
+    transition:opacity .15s ease, transform .15s ease;
+  }
+  .btn:hover{opacity:.88;}
+  .btn-primary{background:var(--red); color:var(--bg); font-weight:600;}
+  .btn-gradient{background:var(--grad-cta); color:#0f0d0c; font-weight:700;}
+  .btn-outline{background:transparent; color:var(--text); border:1px solid var(--border);}
+
+  /* header */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(13,13,13,.92); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--border);
+  }
+  header .wrap{display:flex; align-items:center; justify-content:space-between; height:76px;}
+  .wordmark{font-family:var(--font-display); font-weight:700; letter-spacing:.04em; font-size:1.05rem; text-transform:uppercase;}
+
+  /* hero */
+  .hero{padding:96px 0 72px; position:relative; overflow:hidden;}
+  .hero:before{
+    content:""; position:absolute; top:-200px; left:50%; transform:translateX(-50%);
+    width:900px; height:500px; background:radial-gradient(circle, rgba(230,51,40,.14), transparent 70%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative; max-width:760px;}
+  .hero h1{font-size:4.2rem; margin-top:20px;}
+  .hero p.lede{font-size:1.15rem; margin-top:22px; max-width:560px;}
+  .hero .cta-row{margin-top:36px; display:flex; gap:16px; flex-wrap:wrap;}
+
+  /* section base */
+  section{padding:80px 0; border-top:1px solid var(--border);}
+  .section-head{max-width:640px; margin-bottom:44px;}
+
+  /* the gap */
+  .gap-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  .gap-card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius-card); padding:28px;}
+  .gap-card h3{margin-bottom:16px; color:var(--text-muted); font-size:1.05rem; text-transform:uppercase; letter-spacing:.02em;}
+  .gap-card.on ul li{color:#8c8c8c;}
+  .gap-card.in{border-color:#3a2418;}
+  .gap-card.in h3{color:var(--gold);}
+  .gap-card ul{list-style:none;}
+  .gap-card li{position:relative; padding-left:20px; margin-bottom:12px; font-size:.98rem; color:var(--text-muted);}
+  .gap-card li:before{content:"›"; position:absolute; left:0; color:var(--red);}
+
+  /* testimonials */
+  .clients-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .client-card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius-card); overflow:hidden;}
+  .client-card img{width:100%; height:auto;}
+  .client-card .cap{padding:18px 20px;}
+  .client-card .cap h3{font-size:1.05rem; margin-bottom:4px;}
+  .client-card .cap p{font-size:.85rem; margin:0;}
+
+  /* packages */
+  .pkg-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .pkg-card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius-card); padding:22px;}
+  .pkg-card h3{font-size:1rem; text-transform:uppercase; letter-spacing:.03em; margin-bottom:10px; color:var(--text);}
+  .pkg-card p{font-size:.9rem; margin:0;}
+
+  /* how it works */
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .step-card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius-card); padding:26px 22px;}
+  .step-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:34px; height:34px; border-radius:8px; background:var(--grad-cta);
+    color:#0f0d0c; font-family:var(--font-display); font-weight:800; font-size:1.05rem; margin-bottom:16px;
+  }
+  .step-card h3{font-size:1.05rem; margin-bottom:8px;}
+  .step-card p{font-size:.92rem; margin:0;}
+
+  /* faq */
+  .faq-item{border-bottom:1px solid var(--border); padding:22px 0;}
+  .faq-item summary{cursor:pointer; font-family:var(--font-ui); font-weight:600; font-size:1.02rem; list-style:none; display:flex; justify-content:space-between; align-items:center;}
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary:after{content:"+"; font-family:var(--font-mono); color:var(--red); font-size:1.2rem;}
+  .faq-item[open] summary:after{content:"–";}
+  .faq-item .a{padding-top:14px; font-size:.98rem; color:var(--text-muted);}
+
+  /* apply form */
+  .apply-section{background:var(--card-alt);}
+  .apply-grid{display:grid; grid-template-columns:1fr 1.15fr; gap:56px; align-items:start;}
+  .apply-copy p{margin-top:16px; font-size:1rem;}
+  .apply-form{background:var(--card); border:1px solid var(--border); border-radius:var(--radius-card); padding:36px;}
+  .field{margin-bottom:20px;}
+  .field label{
+    display:block; font-family:var(--font-mono); font-size:.68rem; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--text-muted); margin-bottom:8px;
+  }
+  .field input[type=text], .field input[type=tel], .field input[type=email], .field select, .field textarea{
+    width:100%; background:var(--input-bg); border:1px solid var(--input-border); border-radius:var(--radius-input);
+    color:var(--text); font-family:var(--font-ui); font-size:.95rem; padding:13px 14px;
+  }
+  .field textarea{resize:vertical; min-height:88px;}
+  .field select{appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--text-muted) 50%),linear-gradient(135deg,var(--text-muted) 50%,transparent 50%); background-position:calc(100% - 22px) 20px, calc(100% - 17px) 20px; background-size:5px 5px,5px 5px; background-repeat:no-repeat;}
+  .row-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .radio-group{display:flex; gap:10px; flex-wrap:wrap;}
+  .radio-pill{position:relative;}
+  .radio-pill input{position:absolute; opacity:0; inset:0; cursor:pointer;}
+  .radio-pill span{
+    display:block; padding:10px 18px; border:1px solid var(--input-border); border-radius:999px;
+    font-family:var(--font-ui); font-size:.85rem; color:var(--text-muted); transition:all .15s ease;
+  }
+  .radio-pill input:checked + span{border-color:var(--red); color:var(--text); background:rgba(230,51,40,.12);}
+  .apply-form button[type=submit]{width:100%; margin-top:8px; padding:16px; font-size:.82rem;}
+  .form-note{font-size:.78rem; color:var(--text-muted); margin-top:14px; text-align:center;}
+  .form-success{display:none; text-align:center; padding:40px 10px;}
+  .form-success h3{margin-bottom:10px;}
+
+  footer{padding:48px 0; border-top:1px solid var(--border);}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;}
+  footer p{font-family:var(--font-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); margin:0;}
+
+  @media (max-width: 860px){
+    .hero h1{font-size:2.6rem;}
+    .gap-grid, .clients-grid, .pkg-grid, .steps{grid-template-columns:1fr;}
+    .apply-grid{grid-template-columns:1fr;}
+    .row-2{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="wordmark">Firestone Physique Coaching</div>
+    <a href="#apply" class="btn btn-primary">Apply Now</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <span class="kicker-pill">Lifestyle &amp; Competitive Coaching</span>
+    <h1>You've been watching the process. <em class="accent">Now run it yourself.</em></h1>
+    <p class="lede">Coaching that gets you results — training and nutrition built around your life, adjusted every step of the way.</p>
+    <div class="cta-row">
+      <a href="#clients" class="btn btn-outline">See Client Results</a>
+      <a href="#apply" class="btn btn-gradient">Apply Now</a>
+    </div>
+  </div>
+</section>
+
+<section id="gap">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">The Gap</span>
+      <h2>Following along isn't the same as being coached.</h2>
+    </div>
+    <div class="gap-grid">
+      <div class="gap-card on">
+        <h3>On Your Own</h3>
+        <ul>
+          <li>Generic programs that don't account for your recovery and schedule</li>
+          <li>Guessing at adjustments when progress stalls</li>
+          <li>No accountability but yourself</li>
+          <li>No one reviewing your training footage or nutrition habits</li>
+        </ul>
+      </div>
+      <div class="gap-card in">
+        <h3>Inside Coaching</h3>
+        <ul>
+          <li>A program built around your goals, lifestyle, and training history</li>
+          <li>Weekly check-ins with real adjustments, not just a new spreadsheet</li>
+          <li>Training form critiques to optimize every lift</li>
+          <li>Direct communication with me, all through WhatsApp</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="clients">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Real Clients</span>
+      <h2>Proof, not promises.</h2>
+    </div>
+    <div class="clients-grid">
+      <div class="client-card">
+        <img src="assets/testimonial-1-masters.jpg" alt="Class winner, Masters USAs">
+        <div class="cap"><h3>Class Winner Masters USAs</h3><p>Prep · Masters Class Champion</p></div>
+      </div>
+      <div class="client-card">
+        <img src="assets/testimonial-2-stage.jpg" alt="Lifestyle to the stage transformation">
+        <div class="cap"><h3>Lifestyle To The Stage</h3><p>Prep · Competition Debut</p></div>
+      </div>
+      <div class="client-card">
+        <img src="assets/testimonial-3-transformation.jpg" alt="Over 200 pounds lost transformation">
+        <div class="cap"><h3>Over 200 lbs Lost</h3><p>Lifestyle · Total Transformation</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="included">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Every Package Includes</span>
+      <h2>Built for structure, not guesswork.</h2>
+    </div>
+    <div class="pkg-grid">
+      <div class="pkg-card"><h3>Nutrition</h3><p>Customized plan tailored to your goals and day-to-day lifestyle.</p></div>
+      <div class="pkg-card"><h3>Training</h3><p>Personalized programming designed around your individual needs.</p></div>
+      <div class="pkg-card"><h3>Supplementation</h3><p>Recommendations based on your goals and current protocol.</p></div>
+      <div class="pkg-card"><h3>Cardio &amp; Activity</h3><p>Daily step and cardio targets that fit your recovery capacity.</p></div>
+      <div class="pkg-card"><h3>Footage Critique</h3><p>Training video review with adjustments to optimize execution.</p></div>
+      <div class="pkg-card"><h3>Bloodwork</h3><p>Health marker monitoring and review as part of your ongoing plan.</p></div>
+      <div class="pkg-card"><h3>Cycle Support</h3><p>Cycle design and guidance where applicable.</p></div>
+      <div class="pkg-card"><h3>24/7 Communication</h3><p>Direct access to your coach, not a ticket queue.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">How It Works</span>
+      <h2>From application to your first check-in.</h2>
+    </div>
+    <div class="steps">
+      <div class="step-card"><div class="step-num">1</div><h3>Apply</h3><p>Tell me about your goals, timeline, and how ready you are to commit.</p></div>
+      <div class="step-card"><div class="step-num">2</div><h3>Discovery Call</h3><p>We talk through your situation and figure out, together, if this is the right fit.</p></div>
+      <div class="step-card"><div class="step-num">3</div><h3>Program Built</h3><p>Your nutrition and training plan is built around you before week one starts.</p></div>
+      <div class="step-card"><div class="step-num">4</div><h3>Weekly Check-Ins</h3><p>Ongoing adjustments, feedback, and direct access to me every week.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Questions</span>
+      <h2>Before you apply.</h2>
+    </div>
+    <details class="faq-item">
+      <summary>What happens after I apply?</summary>
+      <div class="a"><!-- TODO: paste Garrett's real answer here --> Your application is reviewed individually. If it looks like a fit, you'll hear back to schedule a discovery call.</div>
+    </details>
+    <details class="faq-item">
+      <summary>I've never worked with a coach before — is that a problem?</summary>
+      <div class="a"><!-- TODO: paste Garrett's real answer here --></div>
+    </details>
+    <details class="faq-item">
+      <summary>What's the difference between Lifestyle and Prep coaching?</summary>
+      <div class="a"><!-- TODO: paste Garrett's real answer here --></div>
+    </details>
+    <details class="faq-item">
+      <summary>Can I move from Lifestyle to Prep?</summary>
+      <div class="a"><!-- TODO: paste Garrett's real answer here --></div>
+    </details>
+  </div>
+</section>
+
+<section id="apply" class="apply-section">
+  <div class="wrap apply-grid">
+    <div class="apply-copy">
+      <span class="kicker">Apply</span>
+      <h2>Ready to see if we're a fit?</h2>
+      <div class="divider-bar"></div>
+      <p>Tell me the basics below. Every application is reviewed personally — if it looks like a fit, I'll follow up to schedule a discovery call where we go deeper on your goals, timeline, and whether this is the right move for you right now.</p>
+      <p>Takes under two minutes.</p>
+    </div>
+
+    <form class="apply-form" name="coaching-application" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="applyForm">
+      <input type="hidden" name="form-name" value="coaching-application">
+      <p style="display:none">
+        <label>Don't fill this out if you're human: <input name="bot-field"></label>
+      </p>
+
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="instagram">Instagram Handle (optional)</label>
+        <input type="text" id="instagram" name="instagram">
+      </div>
+
+      <div class="field">
+        <label>Which Option Best Fits You?</label>
+        <div class="radio-group">
+          <label class="radio-pill"><input type="radio" name="track" value="Lifestyle" required><span>Lifestyle</span></label>
+          <label class="radio-pill"><input type="radio" name="track" value="Prep"><span>Prep</span></label>
+          <label class="radio-pill"><input type="radio" name="track" value="Not sure yet"><span>Not sure yet</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="goal">Main Goal &amp; Timeline</label>
+        <textarea id="goal" name="goal" placeholder="What are you working toward, and is there a date or event driving it?" required></textarea>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="budget">Monthly Investment Range</label>
+          <select id="budget" name="budget" required>
+            <option value="">Select one</option>
+            <option>Under $100</option>
+            <option>$100–$200</option>
+            <option>$200–$300</option>
+            <option>Over $300</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="start">When Are You Looking To Start?</label>
+          <select id="start" name="start" required>
+            <option value="">Select one</option>
+            <option>Immediately</option>
+            <option>2–4 weeks</option>
+            <option>Just exploring</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="source">How Did You Hear About Me?</label>
+        <select id="source" name="source" required>
+          <option value="">Select one</option>
+          <option>Instagram</option>
+          <option>Referral</option>
+          <option>Ad</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-gradient">Submit Application</button>
+      <p class="form-note">Applications are reviewed individually — if it looks like a fit, you'll hear back to schedule a discovery call.</p>
+    </form>
+
+    <div class="form-success apply-form" id="formSuccess">
+      <h3>Application received.</h3>
+      <p>Thanks — I review every application personally. If it looks like a fit, I'll reach out to schedule your discovery call.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Firestone Physique Coaching — Structure. Accountability. Results.</p>
+    <p id="footYear"></p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('footYear').textContent = 'firestonephysiquecoaching.com';
+
+  const form = document.getElementById('applyForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const data = new FormData(form);
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(data).toString()
+    }).then(() => {
+      form.style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    }).catch(() => {
+      alert('Something went wrong submitting — please try again or DM me directly.');
+    });
+  });
+</script>
+
+</body>
+</html>
