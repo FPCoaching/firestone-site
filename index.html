@@ -394,8 +394,8 @@
       </div>
 
       <div class="field">
-        <label for="source">How Did You Hear About Me?</label>
-        <select id="source" name="source" required>
+        <label for="source">How Did You Hear About Me? (optional)</label>
+        <select id="source" name="source">
           <option value="">Select one</option>
           <option>Instagram</option>
           <option>Referral</option>
@@ -425,15 +425,35 @@
 <script>
   document.getElementById('footYear').textContent = 'firestonephysiquecoaching.com';
 
+  // Fill these in after deploying the Google Apps Script Web App
+  // (see google-apps-script/SETUP.md) — until then this is a no-op.
+  const SHEET_SYNC_URL = 'https://script.google.com/macros/s/AKfycbzqKpMQDznomiEQBD5KRCwjJrmMmb1AbRTSORtkirYnZbOja89LPo4UkfvrLG5j-pkk/exec';
+  const SHEET_SYNC_SECRET = '81tY9zq6aDYkdZqODG7Dnjrn'; // must match SHARED_SECRET in the Apps Script
+
   const form = document.getElementById('applyForm');
   form.addEventListener('submit', function(e){
     e.preventDefault();
     const data = new FormData(form);
-    fetch('/', {
+
+    // Netlify Forms — captures the submission for the dashboard/email alert.
+    const netlifySubmit = fetch('/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams(data).toString()
-    }).then(() => {
+    });
+
+    // Google Sheet sync — best-effort, never blocks the success message.
+    if (SHEET_SYNC_URL) {
+      const sheetData = new URLSearchParams(data);
+      if (SHEET_SYNC_SECRET) sheetData.append('secret', SHEET_SYNC_SECRET);
+      fetch(SHEET_SYNC_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: sheetData
+      }).catch(() => { /* non-fatal — Netlify still captured the submission */ });
+    }
+
+    netlifySubmit.then(() => {
       form.style.display = 'none';
       document.getElementById('formSuccess').style.display = 'block';
     }).catch(() => {
